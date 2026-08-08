@@ -1,0 +1,20 @@
+{
+  "name": "Test plugin",
+  "description": "This plugin is for testing stuff.",
+  "authors": ["Mm2PL", "pajlada"],
+  "homepage": "https://github.com/Chatterino/plugin-test",
+  "tags": ["test"],
+  "version": "0.0.0",
+  "license": "MIT",
+  "permissions": [
+    {
+      "type": "FilesystemRead"
+    },
+    {
+      "type": "FilesystemWrite"
+    },
+    {
+      "type": "HTTP"
+    }
+  ]
+}
