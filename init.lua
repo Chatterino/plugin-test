@@ -136,4 +136,19 @@ c2.windows:on_channelview_context_menu_requested(function(args)
 	sub:add_action("Second one", function()
 		args.channel:add_system_message("second one")
 	end)
+
+	-- Ensure message cloning and words setter works
+	args.menu:add_action("Clone and uppercase message", function()
+		local clone = args.message:clone()
+		for _, element in pairs(clone:elements()) do
+			if element.type == "text" then
+				local newWords = {}
+				for k, word in pairs(element.words) do
+					newWords[k] = word:upper()
+				end
+				element.words = newWords
+			end
+		end
+		args.channel:add_message(clone)
+	end)
 end)
